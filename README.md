@@ -1,15 +1,12 @@
 # Your-Own-Tolstoy
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-from%20scratch-EE4C2C?logo=pytorch&logoColor=white)
-![Parameters](https://img.shields.io/badge/parameters-9M-blue)
-![Level](https://img.shields.io/badge/level-characters-lightgrey)
 
 This is my take on training GPT-2 like architecture from scratch. A next character predictor trained on tolstoy's work. End goal was to make something that can mimic tolstoy's writing style. (Turns out it can! But in a very very dumb way, you'll see)
 
+
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 flowchart TD
@@ -55,18 +52,19 @@ B is the batch size. T is the number of characters, at most 256.
 
 ---
 
-## ✍️ Example output
+## Example output
 
-Example output (start text "The old prince", temperature 0.8):
+Start text -> **The old prince**, temperature 0.8:
 
 > **The old prince** and simple men in the bonds of Story in the princess of the South Portion of Craig made itself in his mind as a regular interest in a heretic.
+When I was a child, my mother cigarette, my experience, a potent, a dreadful activity in the bottom of the failure, which suffered me to get out yesterday, after I could offer the appearance of the fleet, and so a fruit-class in Stubbong, when in 1719 found that I onward he was told ter, but in Although meft this had been hung by the upper store of glasses in the air thatch of Vprehendous and mutual, that I hardly remember be.
 
 > [!NOTE]
 > The model is small. It makes words that look real, but the meaning is often wrong.
 
 ---
 
-## 📉 Training result
+## Training result
 
 ![Train loss and validation loss](docs/loss_plot.png)
 
