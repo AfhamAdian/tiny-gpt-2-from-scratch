@@ -1,4 +1,4 @@
-# Your-Own-Tolstoy
+# Your-Own-Tolstoy : A simpler GPT-2 from scratch
 
 
 This is my take on training GPT-2 like architecture from scratch. A next character predictor trained on tolstoy's work. End goal was to make something that can mimic tolstoy's writing style. (Turns out it can! But in a very very dumb way, you'll see)
