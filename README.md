@@ -1,8 +1,15 @@
-# Character-Level GPT
+# Your-Own-Tolstoy
 
-This project is a small GPT language model. It reads text one character at a time. It learns to predict the next character. The code uses PyTorch. The model has 9 million parameters.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-from%20scratch-EE4C2C?logo=pytorch&logoColor=white)
+![Parameters](https://img.shields.io/badge/parameters-9M-blue)
+![Level](https://img.shields.io/badge/level-characters-lightgrey)
 
-## Architecture
+This is my take on training GPT-2 like architecture from scratch. A next character predictor trained on tolstoy's work. End goal was to make something that can mimic tolstoy's writing style. (Turns out it can! But in a very very dumb way, you'll see)
+
+---
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart TD
@@ -22,11 +29,22 @@ flowchart TD
     ADD2 --> LNF["Final LayerNorm"]
     LNF --> HEAD["Linear head<br/>384 → 75"]
     HEAD --> OUT["Scores for the next character<br/>(B, T, 75)"]
+
+    classDef io fill:#dbeafe,stroke:#2563eb,color:#111,stroke-width:2px
+    classDef norm fill:#f3f4f6,stroke:#6b7280,color:#111
+    classDef core fill:#fef3c7,stroke:#d97706,color:#111,stroke-width:2px
+    classDef add fill:#dcfce7,stroke:#16a34a,color:#111
+    class IDS,OUT io
+    class EMB,HEAD core
+    class H0,LN1,LN2,LNF norm
+    class ATT,MLP core
+    class ADD1,ADD2 add
+    style BLOCK fill:none,stroke:#9ca3af,stroke-dasharray:6 4
 ```
 
 B is the batch size. T is the number of characters, at most 256.
 
-How the model works:
+### How the model works
 
 1. The model changes each character to a number (an id).
 2. An embedding changes each id to a vector of 384 numbers. A second embedding adds the position of the character.
@@ -35,68 +53,27 @@ How the model works:
 5. The mask lets a character see only itself and earlier characters.
 6. The last layer gives one score for each possible next character.
 
-## Quick start
+---
 
-1. Install PyTorch:
-
-   ```
-   pip install torch
-   ```
-
-2. Write text with the trained model:
-
-   ```
-   python infer.py
-   ```
-
-3. Use your own start text and temperature:
-
-   ```
-   python infer.py "The old prince" 0.8
-   ```
-
-The first value is the start text. The second value is the temperature. A low temperature (0.5) gives safe text. A high temperature (1.0) gives random text.
+## ✍️ Example output
 
 Example output (start text "The old prince", temperature 0.8):
 
-> The old prince and simple men in the bonds of Story in the princess of the South Portion of Craig made itself in his mind as a regular interest in a heretic.
+> **The old prince** and simple men in the bonds of Story in the princess of the South Portion of Craig made itself in his mind as a regular interest in a heretic.
 
-The model is small. It makes words that look real, but the meaning is often wrong.
+> [!NOTE]
+> The model is small. It makes words that look real, but the meaning is often wrong.
 
-## Learn step by step
+---
 
-The notebooks are in the `notebooks` folder. Run them in order.
-
-| Notebook | Content |
-|----------|---------|
-| `01_practice_blocks.ipynb` | Blocks 1 to 19. Build one attention layer step by step. |
-| `02_train_and_plot.ipynb` | Blocks 20 to 23. Make the full model, train it and plot the loss. |
-
-Install the extra packages for the notebooks:
-
-```
-pip install torch matplotlib jupyter
-```
-
-The notebooks read the text in `data/raw/War_and_peace.txt`.
-
-## Weights
-
-| File | Content | Size |
-|------|---------|------|
-| `weights/best.pt` | Weights with the lowest validation loss | 37 MB |
-| `weights/vocab.json` | The 75 characters that the model knows | 1 KB |
-
-The file `infer.py` needs both files.
-
-The weights come from a model trained on a large set of cleaned books. This text is not in the repository. The file is too large.
-
-## Training result
+## 📉 Training result
 
 ![Train loss and validation loss](docs/loss_plot.png)
 
-The best validation loss is 1.093 at step 24,500. The train loss and the validation loss stay close together. The model does not overfit.
+The best validation loss is **1.093** at step **24,500**. The train loss and the validation loss stay close together. The model does not overfit.
 
-## More information
+---
+
+## 📚 More information
 
 [docs/model_details.md](docs/model_details.md) gives the size of each layer and the number of parameters.
