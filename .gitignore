@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Claude Code files
+CLAUDE.md
+.claude/
+
+# Large text data (too large for GitHub)
+data/raw/gutenberg_en_00000.txt
+data/clean/
+
+# Training output (all checkpoints are large). Only weights/best.pt is kept.
+results/
+
+# Scripts that download data
+download_data.py
